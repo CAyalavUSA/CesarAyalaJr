@@ -1,0 +1,43 @@
+title: Your Name
+tagline: Cybersecurity student & SOC analyst in training
+description: >-
+  Portfolio and project showcase for a Computer Engineering student
+  building SOC analyst, vulnerability management, and detection
+  engineering skills.
+email: you@example.com
+github_username: your-github-username
+linkedin_url: https://linkedin.com/in/your-linkedin
+
+# Nav links shown in the header — edit this list to add/remove pages
+nav:
+  - title: Home
+    url: /
+  - title: Projects
+    url: /projects/
+  - title: Security
+    url: /security/
+  - title: About
+    url: /about/
+
+# Collections — this is what makes _projects/ a folder you can just
+# add files to and have them show up automatically on /projects/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+
+markdown: kramdown
+permalink: pretty
+
+# Files/folders Jekyll should ignore when building
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

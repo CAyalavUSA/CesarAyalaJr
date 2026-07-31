@@ -1,0 +1,171 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #1c1512;
+  --surface: #251c17;
+  --border: #3d2e26;
+  --text-primary: #f2e3d5;
+  --text-secondary: #b99a83;
+  --accent: #e8a87c;
+  --accent-strong: #c4652e;
+
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.5em 0 0.5em;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+
+p { margin: 0 0 1em; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.site-header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.site-name {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-left: 20px;
+}
+.site-nav a:first-child { margin-left: 0; }
+.site-nav a.active,
+.site-nav a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---------- Main content ---------- */
+main.wrap {
+  padding-top: 48px;
+  padding-bottom: 64px;
+  min-height: 60vh;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 8px;
+}
+
+.lede {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Project cards (projects index) ---------- */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+.project-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.project-card:hover {
+  border-color: var(--accent-strong);
+}
+.project-card h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+.project-card .eyebrow { margin-bottom: 6px; }
+.project-card p:last-child { margin-bottom: 0; color: var(--text-secondary); }
+
+/* ---------- LOCK pattern blocks (used on the ATHF project page) ---------- */
+.lock-step {
+  border-left: 2px solid var(--accent-strong);
+  padding: 4px 0 4px 16px;
+  margin: 20px 0;
+}
+.lock-step .label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-links a {
+  color: var(--text-secondary);
+  margin-left: 16px;
+}
+.footer-links a:first-child { margin-left: 0; }
+
+.back-link { margin-top: 32px; }
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .site-nav a { margin-left: 12px; font-size: 0.8rem; }
+  h1 { font-size: 1.6rem; }
+}
